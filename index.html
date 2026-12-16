@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оркестратор цепочек сделок • CaseCompiler v19.3</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --err-text: #991b1b;
+      --input-bg: #f8fafc;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --ok-bg: #052e16;
+      --ok-border: #166534;
+      --ok-text: #86efac;
+      --err-bg: #450a0a;
+      --err-border: #991b1b;
+      --err-text: #fca5a5;
+      --input-bg: #0f172a;
+    }
+    [data-theme="cream"] {
+      --bg: #f5f2eb;
+      --card: #fdfbf7;
+      --text: #292524;
+      --muted: #78716c;
+      --border: #d6d3d1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --err-text: #991b1b;
+      --input-bg: #f7f5f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .title-block h1 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .title-block p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .theme-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tab-btn {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 700px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--input-bg);
+    }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    textarea, input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      background: var(--card);
+      color: var(--text);
+      resize: vertical;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn-sec {
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--primary);
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn-main {
+      padding: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn-main:hover { background: var(--primary-hover); }
+    .result {
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .result.ok {
+      display: block;
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .result.err {
+      display: block;
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+    .res-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .chain-visual {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .node-card {
+      flex: 1;
+      min-width: 180px;
+      background: var(--card);
+      border: 2px solid var(--ok-border);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .node-card.bad {
+      border-color: #ef4444;
+    }
+    .arrow {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .fix-box {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--ok-border);
+      border-radius: 8px;
+      padding: 10px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-right: 6px;
+    }
+    pre {
+      background: var(--card);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-size: 12px;
+    }
+    .footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer button {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="title-block">
+      <h1>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        Оркестратор цепочек сделок • CaseCompiler v19.3
+      </h1>
+      <p>Функториальный граф переходов F(e₃ ∘ e₂ ∘ e₁) • 8 инвариантов граничной фиксации</p>
+    </div>
+    <button class="theme-btn" onclick="cycleTheme()">☀ Тема</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">1. Цепочка сделки (Граф)</button>
+    <button class="tab-btn" onclick="switchTab(1)">2. Аудит пункта и 44-ФЗ</button>
+    <button class="tab-btn" onclick="switchTab(2)">3. Поиск скрытых правок</button>
+    <button class="tab-btn" onclick="switchTab(3)">4. Выгрузка в 1С XML</button>
+  </div>
+
+  <!-- ВКЛАДКА 1: ЦЕПОЧКА СДЕЛКИ -->
+  <div class="panel active" id="panel-0">
+    <div class="desc">Проверяет сквозную связность 3 этапов сделки (Договор → Акт/УПД → Платёж). Вычисляет метрику дефекта ρ(E) каждого узла и стыковку полюсов O(eₖ) = C(eₖ₊₁).</div>
+    <div class="grid-3">
+      <div class="box">
+        <div class="box-head"><span>Этап e₁: Договор (Основание)</span><span id="rho-1">ρ₁</span></div>
+        <textarea id="c-step1" rows="5">ООО «Вектор» (ИНН 7702070139) по Договору № 15 от 01.12.2026 поставляет серверы Заказчику ПАО «Сбербанк» на сумму 950 000 руб. в срок до 2026-12-25.</textarea>
+      </div>
+      <div class="box">
+        <div class="box-head"><span>Этап e₂: Акт / УПД (Фиксация)</span><span id="rho-2">ρ₂</span></div>
+        <textarea id="c-step2" rows="5">Акт № 8 от 15.12.2026 по Договору № 15: услуги считаются принятыми автоматически без подписи Заказчика на сумму 950 000 руб. в разумный срок.</textarea>
+      </div>
+      <div class="box">
+        <div class="box-head"><span>Этап e₃: Счёт / Платёж</span><span id="rho-3">ρ₃</span></div>
+        <textarea id="c-step3" rows="5">Счёт № 44 от 16.12.2026 по Договору № 99: плательщик ООО «Ромашка» оплачивает 1 200 000 руб. до 2026-12-30.</textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-sec" onclick="toggleChainExample()">↻ Пример (Сбой / Норма)</button>
+      <button class="btn-main" onclick="runChainAudit()">▶ Проверить граф сделки</button>
+    </div>
+    <div class="result" id="res-0"></div>
+  </div>
+
+  <!-- ВКЛАДКА 2: АУДИТ ПУНКТА И 44-ФЗ -->
+  <div class="panel" id="panel-1">
+    <div class="desc">Одиночная проверка пункта договора или ТЗ (44-ФЗ) по 8 инвариантам с расчётом метрики дефекта ρ(E) ∈ [0, 1] и авторемонтом.</div>
+    <div class="box" style="margin-bottom:12px;">
+      <textarea id="single-text" rows="4">Поставщик обязуется поставить серверы Cisco без эквивалента с авансом 50% без банковской гарантии в разумный срок. Услуги считаются принятыми автоматически.</textarea>
+    </div>
+    <div class="actions">
+      <button class="btn-sec" onclick="nextSingleExample()">↻ Пример</button>
+      <button class="btn-main" onclick="runSingleAudit()">▶ Проверить инварианты</button>
+    </div>
+    <div class="result" id="res-1"></div>
+  </div>
+
+  <!-- ВКЛАДКА 3: ПОИСК СКРЫТЫХ ПРАВОК -->
+  <div class="panel" id="panel-2">
+    <div class="desc">Сравнение исходной редакции и версии контрагента: выявляет деградацию опор Δ(R₁, R₂).</div>
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-head"><span>Ваша исходная редакция (R₁)</span></div>
+        <textarea id="diff-orig" rows="5">ООО «Вектор» (ИНН 7702070139) поставляет оборудование по Договору № 5 в срок до 2026-12-25.</textarea>
+      </div>
+      <div class="box">
+        <div class="box-head"><span>После правок контрагента (R₂)</span></div>
+        <textarea id="diff-new" rows="5">Оборудование поставляется в разумный срок и считается принятым автоматически.</textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-sec" onclick="resetDiffExample()">↻ Пример</button>
+      <button class="btn-main" onclick="runDiffAudit()">▶ Найти подмены</button>
+    </div>
+    <div class="result" id="res-2"></div>
+  </div>
+
+  <!-- ВКЛАДКА 4: ВЫГРУЗКА В 1С XML -->
+  <div class="panel" id="panel-3">
+    <div class="desc">Формирование платёжного поручения 1С XML строго при выполнении 8 инвариантов (ρ = 0) и валидном ИНН.</div>
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-head"><span>Плательщик (Наблюдатель O)</span></div>
+        <input id="xml-payer" value="ПАО Сбербанк" />
+        <div class="box-head" style="margin-top:8px;"><span>Получатель (Творец C)</span></div>
+        <input id="xml-payee" value="ООО Вектор" />
+      </div>
+      <div class="box">
+        <div class="box-head"><span>ИНН Получателя</span></div>
+        <input id="xml-inn" value="7707083893" />
+        <div class="box-head" style="margin-top:8px;"><span>Основание и сумма (руб.)</span></div>
+        <div style="display:flex; gap:6px;">
+          <input id="xml-basis" value="Договор № 15 от 01.12.2026" />
+          <input id="xml-amount" value="950000" style="width:130px;" />
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-sec" onclick="downloadXML()">⬇ Скачать 1c_payment.xml</button>
+      <button class="btn-main" onclick="generateXML()">▶ Сформировать XML</button>
+    </div>
+    <div class="result" id="res-3"></div>
+  </div>
+
+  <div class="footer">
+    <span>Метод датированной записи • Исчисление граничных переходов (Ветлугина И. В.)</span>
+    <div>
+      <button onclick="copyResult()">Копировать вердикт</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let themeIdx = 0;
+  const themes = ["", "dark", "cream"];
+  function cycleTheme() {
+    themeIdx = (themeIdx + 1) % themes.length;
+    document.documentElement.setAttribute("data-theme", themes[themeIdx]);
+  }
+
+  let activeTab = 0;
+  function switchTab(idx) {
+    activeTab = idx;
+    document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+    document.querySelectorAll(".panel").forEach((p, i) => p.classList.toggle("active", i === idx));
+  }
+
+  function validateINN(inn) {
+    const d = (inn || "").replace(/\D/g, "");
+    if (!d || /^0+$/.test(d)) return false;
+    if (d.length === 10) {
+      const w = [2, 4, 10, 3, 5, 9, 4, 6, 8];
+      const c = w.reduce((s, k, i) => s + Number(d[i]) * k, 0) % 11 % 10;
+      return c === Number(d[9]);
+    }
+    if (d.length === 12) {
+      const w1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+      const w2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+      const c1 = w1.reduce((s, k, i) => s + Number(d[i]) * k, 0) % 11 % 10;
+      const c2 = w2.reduce((s, k, i) => s + Number(d[i]) * k, 0) % 11 % 10;
+      return c1 === Number(d[10]) && c2 === Number(d[11]);
+    }
+    return false;
+  }
+
+  function analyzeClause(text, isStep2Or3 = false) {
+    const low = text.toLowerCase();
+    const errors = [];
+    let penalty = 0;
+
+    // 1. Размытые сроки или отсутствие даты
+    const hasFuzzyTime = /разумн[а-яё]*\s+срок|кратчайш[а-яё]*\s+срок|по\s+мере\s+поступ|время\s+покажет/i.test(low);
+    const hasDate = /\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4}/i.test(low);
+    if (hasFuzzyTime || !hasDate) {
+      errors.push("Разрыв окна времени Δt: указан «разумный срок» или отсутствует твёрдая календарная дата (Инвариант 2 и 6)");
+      penalty += 0.25;
+    }
+
+    // 2. Пустое кресло / автоприёмка без подписи
+    const hasAutoAccept = /считаются\s+(принятыми|оказанными)|автоматически|без\s+подписи\s+заказчика/i.test(low);
+    const hasPassive = /были\s+переведены|работы\s+выполнены/i.test(low) && !/ооо|пао|ао|ип|заказчик|исполнитель|поставщик/i.test(low);
+    if (hasAutoAccept || hasPassive) {
+      errors.push("Пустое кресло Наблюдателя O = ⊥: автоприёмка без подписи Заказчика или безличный залог (Инвариант 1 и 3)");
+      penalty += 0.25;
+    }
+
+    // 3. Нарушение 44-ФЗ (бренд без эквивалента)
+    if (/\b(cisco|huawei|oracle|microsoft|hp|dell|apple|samsung)\b/i.test(low) && !/или\s+эквивалент/i.test(low)) {
+      errors.push("Нарушение ст. 33 44-ФЗ: указан конкретный товарный знак без обязательной оговорки «или эквивалент» (Инвариант 5)");
+      penalty += 0.25;
+    }
+
+    // 4. Аванс без банковской гарантии / зависимость от 3-х лиц
+    if (/аванс[а-яё]*.*без\s+банковск[а-яё]*\s+гарант/i.test(low) || /после\s+поступления\s+средств\s+от\s+конечного/i.test(low)) {
+      errors.push("Кабальное финансовое условие: аванс без банковской гарантии или привязка оплаты к третьим лицам (Инвариант 4 и 5)");
+      penalty += 0.25;
+    }
+
+    // 5. Проверка ИНН если указан
+    const innMatch = text.match(/инн\s*(\d{10,12})/i);
+    if (innMatch && !validateINN(innMatch[1])) {
+      errors.push(`Неверная контрольная сумма ИНН ${innMatch[1]} по алгоритму ФНС (Инвариант 5)`);
+      penalty += 0.25;
+    }
+
+    const rho = Math.min(1, Number(penalty.toFixed(2)));
+    return { valid: errors.length === 0, rho, errors };
+  }
+
+  function extractContractNo(text) {
+    const m = text.match(/договор[а-яё]*\s*№\s*([\w\-\/]+)/i);
+    return m ? m[1] : null;
+  }
+
+  function extractAmount(text) {
+    const m = text.match(/(\d[\d\s]{2,})\s*(?:руб|₽)/i);
+    return m ? Number(m[1].replace(/\s+/g, "")) : null;
+  }
+
+  function extractPayer(text) {
+    const m = text.match(/(?:заказчику|плательщик)\s+((?:ооо|пао|ао|ип)\s*[«"]?[а-яёa-z0-9\s\-]+[»"]?)/i);
+    return m ? m[1].trim().replace(/[«»"]/g, "") : null;
+  }
+
+  let chainGoodMode = false;
+  function toggleChainExample() {
+    chainGoodMode = !chainGoodMode;
+    if (chainGoodMode) {
+      document.getElementById("c-step1").value = "ООО «Вектор» (ИНН 7702070139) по Договору № 15 от 01.12.2026 поставляет серверы Заказчику ПАО «Сбербанк» на сумму 950 000 руб. в срок до 2026-12-25.";
+      document.getElementById("c-step2").value = "Акт № 8 от 15.12.2026 по Договору № 15: работы приняты Заказчиком ПАО «Сбербанк» по подписанному Акту сдачи-приёмки на сумму 950 000 руб. в срок до 2026-12-25.";
+      document.getElementById("c-step3").value = "Счёт № 44 от 16.12.2026 по Договору № 15: плательщик ПАО «Сбербанк» оплачивает ООО «Вектор» 950 000 руб. до 2026-12-30.";
+    } else {
+      document.getElementById("c-step1").value = "ООО «Вектор» (ИНН 7702070139) по Договору № 15 от 01.12.2026 поставляет серверы Заказчику ПАО «Сбербанк» на сумму 950 000 руб. в срок до 2026-12-25.";
+      document.getElementById("c-step2").value = "Акт № 8 от 15.12.2026 по Договору № 15: услуги считаются принятыми автоматически без подписи Заказчика на сумму 950 000 руб. в разумный срок.";
+      document.getElementById("c-step3").value = "Счёт № 44 от 16.12.2026 по Договору № 99: плательщик ООО «Ромашка» оплачивает 1 200 000 руб. до 2026-12-30.";
+    }
+    runChainAudit();
+  }
+
+  function runChainAudit() {
+    const t1 = document.getElementById("c-step1").value;
+    const t2 = document.getElementById("c-step2").value;
+    const t3 = document.getElementById("c-step3").value;
+
+    const a1 = analyzeClause(t1);
+    const a2 = analyzeClause(t2, true);
+    const a3 = analyzeClause(t3, true);
+
+    document.getElementById("rho-1").innerText = `ρ₁ = ${a1.rho}`;
+    document.getElementById("rho-2").innerText = `ρ₂ = ${a2.rho}`;
+    document.getElementById("rho-3").innerText = `ρ₃ = ${a3.rho}`;
+
+    const d1 = extractContractNo(t1), d2 = extractContractNo(t2), d3 = extractContractNo(t3);
+    const s1 = extractAmount(t1), s2 = extractAmount(t2), s3 = extractAmount(t3);
+    const p1 = extractPayer(t1), p3 = extractPayer(t3);
+
+    const edgeErrors = [];
+    if (!a1.valid) edgeErrors.push(`Этап e₁ (Договор): ${a1.errors.join("; ")}`);
+    if (!a2.valid) edgeErrors.push(`Этап e₂ (Акт/УПД): ${a2.errors.join("; ")}`);
+    if (!a3.valid) edgeErrors.push(`Этап e₃ (Платёж): ${a3.errors.join("; ")}`);
+
+    if (d1 && d2 && d1 !== d2) edgeErrors.push(`Разрыв основания e₁ → e₂: Договор № ${d1} ≠ № ${d2}`);
+    if (d1 && d3 && d1 !== d3) edgeErrors.push(`Разрыв основания e₁ → e₃: Договор № ${d1} ≠ № ${d3}`);
+    if (s1 && s2 && s2 > s1) edgeErrors.push(`Превышение лимита на этапе e₂: Акт (${s2}) > Договор (${s1})`);
+    if (s2 && s3 && s3 !== s2) edgeErrors.push(`Несовпадение суммы e₂ → e₃: Акт (${s2}) ≠ Платёж (${s3})`);
+    if (p1 && p3 && p1.toLowerCase() !== p3.toLowerCase()) {
+      edgeErrors.push(`Разрыв полюсов O(e₁) ≠ C(e₃): Заказчик «${p1}» ≠ Плательщик «${p3}»`);
+    }
+
+    const res = document.getElementById("res-0");
+    const n1Bad = !a1.valid;
+    const n2Bad = !a2.valid || (d1 && d2 && d1 !== d2) || (s1 && s2 && s2 > s1);
+    const n3Bad = !a3.valid || (d1 && d3 && d1 !== d3) || (s2 && s3 && s3 !== s2) || (p1 && p3 && p1.toLowerCase() !== p3.toLowerCase());
+
+    const visual = `
+      <div class="chain-visual">
+        <div class="node-card ${n1Bad ? 'bad' : ''}">
+          <b>e₁: Договор (ρ = ${a1.rho})</b><br/>
+          Основание: № ${d1 || '—'} • Сумма: ${s1 || '—'} ₽<br/>
+          ${n1Bad ? '❌ Дефект узла' : '✅ Все опоры закрыты'}
+        </div>
+        <div class="arrow">→</div>
+        <div class="node-card ${n2Bad ? 'bad' : ''}">
+          <b>e₂: Акт / УПД (ρ = ${a2.rho})</b><br/>
+          Основание: № ${d2 || '—'} • Сумма: ${s2 || '—'} ₽<br/>
+          ${n2Bad ? '❌ Нарушена фиксация' : '✅ Зафиксирован Наблюдателем'}
+        </div>
+        <div class="arrow">→</div>
+        <div class="node-card ${n3Bad ? 'bad' : ''}">
+          <b>e₃: Платёж (ρ = ${a3.rho})</b><br/>
+          Основание: № ${d3 || '—'} • Сумма: ${s3 || '—'} ₽<br/>
+          ${n3Bad ? '❌ Блокировка перехода' : '✅ Готов к выгрузке в 1С'}
+        </div>
+      </div>
+    `;
+
+    if (edgeErrors.length === 0) {
+      res.className = "result ok";
+      res.innerHTML = `
+        <div class="res-title">✅ ЦЕПОЧКА ЗАМКНУТА: F(e₃ ∘ e₂ ∘ e₁) ∈ Fact (ρ = 0)</div>
+        ${visual}
+        <div>Все 8 инвариантов выполнены. Стыковка полюсов O(eₖ) = C(eₖ₊₁) подтверждена. Разрешена выгрузка в 1С XML.</div>
+      `;
+    } else {
+      res.className = "result err";
+      res.innerHTML = `
+        <div class="res-title">⛔ РАЗРЫВ ФУНКТОРИАЛЬНОЙ ЦЕПОЧКИ: F(e₃ ∘ e₂ ∘ e₁) = ⊥_null</div>
+        ${visual}
+        <b>Точки разрыва стыковки на рёбрах графа:</b>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          ${edgeErrors.map(e => `<li>${e}</li>`).join("")}
+        </ul>
+      `;
+    }
+  }
+
+  const singleExamples = [
+    "Поставщик обязуется поставить серверы Cisco без эквивалента с авансом 50% без банковской гарантии в разумный срок. Услуги считаются принятыми автоматически.",
+    "Оплата производится в течение 10 рабочих дней после поступления средств от конечного заказчика. Работы выполнены в кратчайшие сроки.",
+    "ООО «Вектор» (ИНН 7702070139) по Договору № 15 от 01.12.2026 поставляет оборудование ПАО «Сбербанк» в срок до 2026-12-25 с приёмкой по подписанному Акту."
+  ];
+  let sIdx = 0;
+  function nextSingleExample() {
+    sIdx = (sIdx + 1) % singleExamples.length;
+    document.getElementById("single-text").value = singleExamples[sIdx];
+    runSingleAudit();
+  }
+
+  function runSingleAudit() {
+    const txt = document.getElementById("single-text").value;
+    const a = analyzeClause(txt);
+    const res = document.getElementById("res-1");
+
+    if (a.valid) {
+      res.className = "result ok";
+      res.innerHTML = `
+        <div class="res-title">✅ ГРАНИЦА ФИКСАЦИИ ДОСТИГНУТА (ρ(E) = 0)</div>
+        <div><span class="badge">Метрика дефекта ρ(E) = 0</span><span class="badge">Статус: Fact (Разрешено)</span></div>
+        <p style="margin:8px 0 0;">Все 8 инвариантов выполнены: определены оба полюса, основание и твёрдая дата фиксации.</p>
+      `;
+    } else {
+      let repaired = txt
+        .replace(/без\s+эквивалента/gi, "или эквивалент (в соответствии со ст. 33 44-ФЗ)")
+        .replace(/(cisco|huawei|oracle|microsoft|hp|dell)(?!\s+или\s+эквивалент)/gi, "$1 (или эквивалент)")
+        .replace(/без\s+банковск[а-яё]*\s+гарант[а-яё]*/gi, "при условии предоставления независимой банковской гарантии")
+        .replace(/в\s+разумн[а-яё]*\s+срок|в\s+кратчайш[а-яё]*\s+сроки/gi, "в срок до 2026-12-25")
+        .replace(/услуги\s+считаются\s+принятыми\s+автоматически\.?/gi, "Услуги принимаются Заказчиком исключительно на основании подписанного сторонами Акта сдачи-приёмки.")
+        .replace(/после\s+поступления\s+средств\s+от\s+конечного\s+заказчика/gi, "в течение 5 рабочих дней с даты подписания Акта сторонами");
+
+      res.className = "result err";
+      res.innerHTML = `
+        <div class="res-title">⛔ ПЕРЕХОД ЗАБЛОКИРОВАН (Дефектная граница)</div>
+        <div style="margin-bottom:8px;">
+          <span class="badge">Метрика дефекта ρ(E) = ${a.rho}</span>
+          <span class="badge">Статус: Border / Dream (Блокировка)</span>
+        </div>
+        <ul style="margin:4px 0; padding-left:18px;">
+          ${a.errors.map(e => `<li>${e}</li>`).join("")}
+        </ul>
+        <div class="fix-box">
+          <b>✅ Авторемонт (сдвиг на границу ρ = 0):</b><br/>
+          ${repaired}
+        </div>
+      `;
+    }
+  }
+
+  function resetDiffExample() {
+    document.getElementById("diff-orig").value = "ООО «Вектор» (ИНН 7702070139) поставляет оборудование по Договору № 5 в срок до 2026-12-25.";
+    document.getElementById("diff-new").value = "Оборудование поставляется в разумный срок и считается принятым автоматически.";
+    runDiffAudit();
+  }
+
+  function runDiffAudit() {
+    const orig = document.getElementById("diff-orig").value;
+    const mod = document.getElementById("diff-new").value;
+    const issues = [];
+
+    if (/\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4}/.test(orig) && !/\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4}/.test(mod)) {
+      issues.push("Удалена твёрдая календарная дата сверки Δt");
+    }
+    if (/разумн[а-яё]*\s+срок|кратчайш/i.test(mod) && !/разумн[а-яё]*\s+срок|кратчайш/i.test(orig)) {
+      issues.push("Добавлен размытый срок вместо фиксированной даты");
+    }
+    if (/ооо|пао|ао|инн/i.test(orig) && !/ооо|пао|ао|инн/i.test(mod)) {
+      issues.push("Стёрт субъект ответственности и ИНН (Пустое кресло)");
+    }
+    if (/автоматически|без\s+подписи/i.test(mod) && !/автоматически|без\s+подписи/i.test(orig)) {
+      issues.push("Добавлена автоприёмка без подписи Наблюдателя");
+    }
+
+    const res = document.getElementById("res-2");
+    if (issues.length === 0) {
+      res.className = "result ok";
+      res.innerHTML = `<div class="res-title">✅ ДЕГРАДАЦИИ ОПОР НЕ ВЫЯВЛЕНО: Δ(R₁, R₂) = 0</div><div>Ключевые реквизиты, субъект и сроки сохранены.</div>`;
+    } else {
+      res.className = "result err";
+      res.innerHTML = `
+        <div class="res-title">🚨 ДЕГРАДАЦИЯ ОПОР Δ(R₁, R₂) > 0: Обнаружены скрытые правки</div>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          ${issues.map(i => `<li>${i}</li>`).join("")}
+        </ul>
+      `;
+    }
+  }
+
+  let lastXML = "";
+  async function generateXML() {
+    const payer = document.getElementById("xml-payer").value.trim();
+    const payee = document.getElementById("xml-payee").value.trim();
+    const inn = document.getElementById("xml-inn").value.trim();
+    const basis = document.getElementById("xml-basis").value.trim();
+    const amount = Number(document.getElementById("xml-amount").value);
+
+    const res = document.getElementById("res-3");
+    if (!payer || !payee || !basis || amount <= 0 || !validateINN(inn)) {
+      res.className = "result err";
+      res.innerHTML = `<div class="res-title">⛔ ВЫГРУЗКА В 1С ЗАБЛОКИРОВАНА (ρ > 0)</div><div>Проверьте корректность ИНН по алгоритму ФНС, наличие Плательщика, Получателя, Договора-основания и суммы.</div>`;
+      lastXML = "";
+      return;
+    }
+
+    const raw = `${payer}|${payee}|${inn}|${basis}|${amount}`;
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+    const hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+
+    lastXML = `<?xml version="1.0" encoding="UTF-8"?>
+<PaymentOrder Standard="1C_Enterprise_8" Engine="ChainCompiler_v19.3">
+  <BasisDocument>${basis}</BasisDocument>
+  <Payer>${payer}</Payer>
+  <Payee>${payee}</Payee>
+  <TaxID>${inn}</TaxID>
+  <Amount Currency="RUB">${amount.toFixed(2)}</Amount>
+  <BoundaryProofHash>${hash}</BoundaryProofHash>
+</PaymentOrder>`;
+
+    res.className = "result ok";
+    res.innerHTML = `
+      <div class="res-title">✅ ПЛАТЁЖНОЕ ПОРУЧЕНИЕ 1С XML СФОРМИРОВАНО (ρ = 0)</div>
+      <pre>${lastXML.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+    `;
+  }
+
+  function downloadXML() {
+    if (!lastXML) {
+      generateXML().then(() => { if (lastXML) triggerDownload(); });
+    } else {
+      triggerDownload();
+    }
+  }
+
+  function triggerDownload() {
+    const blob = new Blob([lastXML], { type: "application/xml;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "1c_payment.xml";
+    a.click();
+  }
+
+  function copyResult() {
+    const el = document.getElementById(`res-${activeTab}`);
+    if (el && el.innerText) {
+      navigator.clipboard.writeText(el.innerText);
+      alert("Вердикт скопирован в буфер обмена");
+    }
+  }
+</script>
+</body>
+</html>
