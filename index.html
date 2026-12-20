@@ -14,16 +14,12 @@
     --muted: #475569;
     --primary: #1d4ed8;
     --primary-hover: #1e40af;
-    --primary-soft: #eff6ff;
     --ok-bg: #ecfdf5;
     --ok-border: #6ee7b7;
     --ok-text: #065f46;
     --err-bg: #fef2f2;
     --err-border: #fca5a5;
     --err-text: #991b1b;
-    --warn-bg: #fffbeb;
-    --warn-border: #fcd34d;
-    --warn-text: #92400e;
   }
   body.dark {
     --bg: #0f172a;
@@ -34,16 +30,12 @@
     --muted: #94a3b8;
     --primary: #3b82f6;
     --primary-hover: #2563eb;
-    --primary-soft: #1e3a8a;
     --ok-bg: #064e3b;
     --ok-border: #059669;
     --ok-text: #d1fae5;
     --err-bg: #7f1d1d;
     --err-border: #dc2626;
     --err-text: #fee2e2;
-    --warn-bg: #78350f;
-    --warn-border: #d97706;
-    --warn-text: #fef3c7;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -70,21 +62,9 @@
     align-items: center;
     gap: 10px;
   }
-  .brand h1 {
-    font-size: 18px;
-    font-weight: 800;
-    line-height: 1.25;
-  }
-  .brand p {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-top: 3px;
-  }
-  .header-actions {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+  .brand h1 { font-size: 18px; font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
   .icon-btn {
     border: 1px solid var(--border);
     background: var(--surface-soft);
@@ -94,15 +74,8 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
   }
-  .tabs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
+  .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .tab-btn {
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -114,19 +87,13 @@
     text-align: center;
     cursor: pointer;
     line-height: 1.3;
-    transition: all 0.15s ease;
   }
   .tab-btn.active {
     background: var(--primary);
     border-color: var(--primary);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
   }
-  .desc-banner {
-    font-size: 13.5px;
-    color: var(--muted);
-    padding: 0 4px;
-  }
+  .desc-banner { font-size: 13.5px; color: var(--muted); padding: 0 4px; }
   .panel { display: none; flex-direction: column; gap: 10px; }
   .panel.active { display: flex; }
 
@@ -146,30 +113,18 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .card-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--primary);
-  }
-  .mini-tools {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
+  .card-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+  .mini-tools { display: flex; gap: 5px; flex-wrap: wrap; }
   .mini-btn {
     background: var(--surface-soft);
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 8px;
-    padding: 5px 8px;
+    padding: 6px 9px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
   }
-  .mini-btn:active { transform: scale(0.97); }
   textarea, input[type="text"], input[type="number"] {
     width: 100%;
     border: 1px solid var(--border);
@@ -183,13 +138,7 @@
     outline: none;
   }
   textarea { min-height: 82px; resize: vertical; }
-  textarea:focus, input:focus { border-color: var(--primary); }
-
-  .action-row {
-    display: flex;
-    gap: 8px;
-    align-items: stretch;
-  }
+  .action-row { display: flex; gap: 8px; align-items: stretch; }
   .btn-secondary {
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -212,13 +161,8 @@
     font-weight: 700;
     cursor: pointer;
     flex: 1 1 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+    text-align: center;
   }
-  .btn-primary:hover { background: var(--primary-hover); }
-
   .result-box {
     display: none;
     border-radius: 14px;
@@ -231,17 +175,10 @@
   .result-box.show { display: flex; }
   .result-box.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
   .result-box.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
-  .result-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
   .result-title { font-size: 16px; font-weight: 800; }
   .result-list { padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 5px; }
   .fix-box {
-    background: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.85);
     color: #0f172a;
     border: 1px solid rgba(0,0,0,0.12);
     border-radius: 10px;
@@ -249,41 +186,24 @@
     font-size: 13.5px;
   }
   body.dark .fix-box {
-    background: rgba(15,23,42,0.85);
+    background: rgba(15,23,42,0.9);
     color: #f8fafc;
     border-color: rgba(255,255,255,0.15);
   }
-  .result-tools {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding-top: 4px;
-  }
-  details.tech-details {
-    border-top: 1px dashed currentColor;
-    padding-top: 8px;
-    font-size: 12.5px;
-    opacity: 0.9;
-  }
+  .result-tools { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+  details.tech-details { border-top: 1px dashed currentColor; padding-top: 8px; font-size: 12.5px; opacity: 0.9; }
   details.tech-details summary { cursor: pointer; font-weight: 700; }
   details.tech-details pre {
     margin-top: 6px;
     white-space: pre-wrap;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: monospace;
     font-size: 11.5px;
     background: rgba(0,0,0,0.06);
     padding: 8px;
     border-radius: 8px;
   }
-
-  footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    padding: 8px 4px 20px;
-  }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 8px 4px 20px; }
   footer a { color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer; }
-
   .modal-bg {
     position: fixed; inset: 0; background: rgba(15,23,42,0.6);
     display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -329,7 +249,7 @@
 
   <input type="file" id="hiddenFileInput" accept=".txt,.md,.json,.csv,.xml,.html,.log" style="display:none">
 
-  <!-- ВКЛАДКА 1: ЦЕПОЧКА СДЕЛКИ -->
+  <!-- ВКЛАДКА 1 -->
   <div class="panel active" id="panel-chain">
     <div class="desc-banner">Сверит договор, акт и счёт перед оплатой: не подменили ли фирму, сумму или основание.</div>
 
@@ -337,9 +257,9 @@
       <div class="card-head">
         <span class="card-title">Шаг 1. Договор (о чём договорились)</span>
         <div class="mini-tools">
-          <button class="mini-btn" type="button" onclick="loadToField('c1')">📂 Загрузить</button>
-          <button class="mini-btn" type="button" onclick="pasteToField('c1')">📋 Вставить</button>
-          <button class="mini-btn" type="button" onclick="copyField('c1')">📄 Копировать</button>
+          <button class="mini-btn" type="button" data-action="load" data-target="c1">📂 Загрузить</button>
+          <button class="mini-btn" type="button" data-action="paste" data-target="c1">📋 Вставить</button>
+          <button class="mini-btn" type="button" data-action="copy" data-target="c1">📄 Копировать</button>
         </div>
       </div>
       <textarea id="c1">ООО «Вектор» (ИНН 7702070139) по Договору № 15 от 01.12.2026 поставляет серверы Заказчику ПАО «Сбербанк» на сумму 950 000 руб. в срок до 2026-12-25.</textarea>
@@ -349,9 +269,9 @@
       <div class="card-head">
         <span class="card-title">Шаг 2. Акт / УПД (как приняли работу)</span>
         <div class="mini-tools">
-          <button class="mini-btn" type="button" onclick="loadToField('c2')">📂 Загрузить</button>
-          <button class="mini-btn" type="button" onclick="pasteToField('c2')">📋 Вставить</button>
-          <button class="mini-btn" type="button" onclick="copyField('c2')">📄 Копировать</button>
+          <button class="mini-btn" type="button" data-action="load" data-target="c2">📂 Загрузить</button>
+          <button class="mini-btn" type="button" data-action="paste" data-target="c2">📋 Вставить</button>
+          <button class="mini-btn" type="button" data-action="copy" data-target="c2">📄 Копировать</button>
         </div>
       </div>
       <textarea id="c2">Акт № 8 от 15.12.2026 по Договору № 15: услуги считаются принятыми автоматически без подписи Заказчика на сумму 950 000 руб. в разумный срок.</textarea>
@@ -361,9 +281,9 @@
       <div class="card-head">
         <span class="card-title">Шаг 3. Счёт / Платёж (кому и сколько платим)</span>
         <div class="mini-tools">
-          <button class="mini-btn" type="button" onclick="loadToField('c3')">📂 Загрузить</button>
-          <button class="mini-btn" type="button" onclick="pasteToField('c3')">📋 Вставить</button>
-          <button class="mini-btn" type="button" onclick="copyField('c3')">📄 Копировать</button>
+          <button class="mini-btn" type="button" data-action="load" data-target="c3">📂 Загрузить</button>
+          <button class="mini-btn" type="button" data-action="paste" data-target="c3">📋 Вставить</button>
+          <button class="mini-btn" type="button" data-action="copy" data-target="c3">📄 Копировать</button>
         </div>
       </div>
       <textarea id="c3">Счёт № 44 от 16.12.2026 по Договору № 99: плательщик ООО «Ромашка» оплачивает 1 200 000 руб. до 2026-12-30.</textarea>
@@ -377,7 +297,7 @@
     <div class="result-box" id="res-chain"></div>
   </div>
 
-  <!-- ВКЛАДКА 2: АУДИТ ПУНКТА -->
+  <!-- ВКЛАДКА 2 -->
   <div class="panel" id="panel-clause">
     <div class="desc-banner">Найдёт размытые сроки, автоприёмку, подмену человека программой и нарушения 44-ФЗ — и предложит безопасную формулировку.</div>
 
@@ -385,9 +305,9 @@
       <div class="card-head">
         <span class="card-title">Текст пункта договора, ТЗ или ответа нейросети</span>
         <div class="mini-tools">
-          <button class="mini-btn" type="button" onclick="loadToField('singleText')">📂 Загрузить</button>
-          <button class="mini-btn" type="button" onclick="pasteToField('singleText')">📋 Вставить</button>
-          <button class="mini-btn" type="button" onclick="copyField('singleText')">📄 Копировать</button>
+          <button class="mini-btn" type="button" data-action="load" data-target="singleText">📂 Загрузить</button>
+          <button class="mini-btn" type="button" data-action="paste" data-target="singleText">📋 Вставить</button>
+          <button class="mini-btn" type="button" data-action="copy" data-target="singleText">📄 Копировать</button>
         </div>
       </div>
       <textarea id="singleText" style="min-height:110px;">Поставщик обязуется поставить серверы Cisco без эквивалента с авансом 50% без банковской гарантии в разумный срок. Услуги считаются принятыми автоматически.</textarea>
@@ -401,7 +321,7 @@
     <div class="result-box" id="res-clause"></div>
   </div>
 
-  <!-- ВКЛАДКА 3: ПОИСК ПРАВОК -->
+  <!-- ВКЛАДКА 3 -->
   <div class="panel" id="panel-diff">
     <div class="desc-banner">Сравнит ваш исходный текст и файл после того, как контрагент сказал: «Мы там только запятые поправили».</div>
 
@@ -409,9 +329,9 @@
       <div class="card-head">
         <span class="card-title">Ваша исходная редакция</span>
         <div class="mini-tools">
-          <button class="mini-btn" type="button" onclick="loadToField('diffOld')">📂 Загрузить</button>
-          <button class="mini-btn" type="button" onclick="pasteToField('diffOld')">📋 Вставить</button>
-          <button class="mini-btn" type="button" onclick="copyField('diffOld')">📄 Копировать</button>
+          <button class="mini-btn" type="button" data-action="load" data-target="diffOld">📂 Загрузить</button>
+          <button class="mini-btn" type="button" data-action="paste" data-target="diffOld">📋 Вставить</button>
+          <button class="mini-btn" type="button" data-action="copy" data-target="diffOld">📄 Копировать</button>
         </div>
       </div>
       <textarea id="diffOld">ООО «Вектор» (ИНН 7702070139) поставляет оборудование по Договору № 5 от 01.12.2026 в срок до 2026-12-25.</textarea>
@@ -421,9 +341,9 @@
       <div class="card-head">
         <span class="card-title">После правок контрагента</span>
         <div class="mini-tools">
-          <button class="mini-btn" type="button" onclick="loadToField('diffNew')">📂 Загрузить</button>
-          <button class="mini-btn" type="button" onclick="pasteToField('diffNew')">📋 Вставить</button>
-          <button class="mini-btn" type="button" onclick="copyField('diffNew')">📄 Копировать</button>
+          <button class="mini-btn" type="button" data-action="load" data-target="diffNew">📂 Загрузить</button>
+          <button class="mini-btn" type="button" data-action="paste" data-target="diffNew">📋 Вставить</button>
+          <button class="mini-btn" type="button" data-action="copy" data-target="diffNew">📄 Копировать</button>
         </div>
       </div>
       <textarea id="diffNew">Оборудование поставляется в разумный срок и считается принятым автоматически, если заказчик не направил отказ в течение одного часа.</textarea>
@@ -437,7 +357,7 @@
     <div class="result-box" id="res-diff"></div>
   </div>
 
-  <!-- ВКЛАДКА 4: ПЛАТЁЖКА 1С И ИНН -->
+  <!-- ВКЛАДКА 4 -->
   <div class="panel" id="panel-xml">
     <div class="desc-banner">Проверит контрольную сумму ИНН (РФ) или кода партнёра (Китай USCC) и соберёт файл для 1С только при отсутствии ошибок.</div>
 
@@ -477,12 +397,11 @@
   </div>
 
   <footer>
-    Работает полностью в вашем браузере без отправки данных на сервер •
+    Версия 2.0 (обновлённая) • Работает в браузере без отправки данных •
     <a id="footerAbout">Автор и правовой статус</a>
   </footer>
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО О СЕРВИСЕ -->
 <div class="modal-bg" id="infoModal">
   <div class="modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -499,420 +418,455 @@
 <div class="toast" id="toast">Готово</div>
 
 <script>
-const toastEl = document.getElementById("toast");
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add("show");
-  setTimeout(() => toastEl.classList.remove("show"), 2000);
-}
+document.addEventListener("DOMContentLoaded", function() {
+  var toastEl = document.getElementById("toast");
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    setTimeout(function() { toastEl.classList.remove("show"); }, 2200);
+  }
 
-// Переключение темы
-document.getElementById("btnTheme").onclick = () => document.body.classList.toggle("dark");
+  document.getElementById("btnTheme").addEventListener("click", function() {
+    document.body.classList.toggle("dark");
+  });
 
-// Модальное окно
-const infoModal = document.getElementById("infoModal");
-document.getElementById("btnInfo").onclick = () => infoModal.classList.add("open");
-document.getElementById("footerAbout").onclick = () => infoModal.classList.add("open");
-document.getElementById("btnCloseModal").onclick = () => infoModal.classList.remove("open");
+  var infoModal = document.getElementById("infoModal");
+  document.getElementById("btnInfo").addEventListener("click", function() { infoModal.classList.add("open"); });
+  document.getElementById("footerAbout").addEventListener("click", function() { infoModal.classList.add("open"); });
+  document.getElementById("btnCloseModal").addEventListener("click", function() { infoModal.classList.remove("open"); });
 
-// Вкладки
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
-  };
-});
+  var tabBtns = document.querySelectorAll(".tab-btn");
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      tabBtns.forEach(function(b) { b.classList.remove("active"); });
+      document.querySelectorAll(".panel").forEach(function(p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      var panel = document.getElementById("panel-" + btn.getAttribute("data-tab"));
+      if (panel) panel.classList.add("active");
+    });
+  });
 
-// Инструменты полей: Загрузить, Вставить, Копировать
-let targetFieldId = null;
-const fileInput = document.getElementById("hiddenFileInput");
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Скопировано");
+    } catch (e) {
+      showToast("Выделите и скопируйте текст вручную");
+    }
+    document.body.removeChild(ta);
+  }
 
-function loadToField(id) {
-  targetFieldId = id;
-  fileInput.click();
-}
-fileInput.onchange = (e) => {
-  const file = e.target.files[0];
-  if (!file || !targetFieldId) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    document.getElementById(targetFieldId).value = String(reader.result || "").slice(0, 20000);
-    showToast("Загружен файл: " + file.name);
-  };
-  reader.readAsText(file, "UTF-8");
-  e.target.value = "";
-};
-
-async function pasteToField(id) {
-  const el = document.getElementById(id);
-  try {
-    const txt = await navigator.clipboard.readText();
-    if (txt) {
-      el.value = txt;
-      showToast("Текст вставлен из буфера");
+  function copyPlainText(txt) {
+    if (!txt) return showToast("Нечего копировать");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        showToast("Скопировано в буфер");
+      }).catch(function() {
+        fallbackCopy(txt);
+      });
     } else {
-      el.focus();
-      showToast("Буфер обмена пуст");
-    }
-  } catch (_) {
-    el.focus();
-    showToast("Нажмите «Вставить» в поле ввода");
-  }
-}
-
-function copyField(id) {
-  const val = document.getElementById(id).value;
-  if (!val) return showToast("Поле пустое");
-  copyPlainText(val);
-}
-
-function copyPlainText(txt) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast("Скопировано в буфер")).catch(() => fallbackCopy(txt));
-  } else {
-    fallbackCopy(txt);
-  }
-}
-function fallbackCopy(txt) {
-  const ta = document.createElement("textarea");
-  ta.value = txt;
-  document.body.appendChild(ta);
-  ta.select();
-  document.execCommand("copy");
-  document.body.removeChild(ta);
-  showToast("Скопировано");
-}
-
-function downloadFile(filename, content, mime) {
-  const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  showToast("Сохранено: " + filename);
-}
-
-// ЯДРО ПРОВЕРОК (ПОД КАПОТОМ)
-function validateRuInn(inn) {
-  const d = String(inn || "").replace(/\D/g, "");
-  if (!d || /^0+$/.test(d)) return false;
-  const w10 = [2,4,10,3,5,9,4,6,8];
-  const w12a = [7,2,4,10,3,5,9,4,6,8];
-  const w12b = [3,7,2,4,10,3,5,9,4,6,8];
-  if (d.length === 10) return (w10.reduce((s, k, i) => s + Number(d[i]) * k, 0) % 11 % 10) === Number(d[9]);
-  if (d.length === 12) return (w12a.reduce((s, k, i) => s + Number(d[i]) * k, 0) % 11 % 10) === Number(d[10]) && (w12b.reduce((s, k, i) => s + Number(d[i]) * k, 0) % 11 % 10) === Number(d[11]);
-  return false;
-}
-
-function validateCnUscc(code) {
-  const alpha = "0123456789ABCDEFGHJKLMNPQRTUWXY";
-  const w = [1,3,9,27,19,26,16,17,20,29,25,13,8,24,10,30,28];
-  const s = String(code || "").trim().toUpperCase();
-  if (s.length !== 18) return false;
-  let sum = 0;
-  for (let i = 0; i < 17; i++) {
-    const idx = alpha.indexOf(s[i]);
-    if (idx === -1) return false;
-    sum += idx * w[i];
-  }
-  return alpha[(31 - (sum % 31)) % 31] === s[17];
-}
-
-function analyzeText(raw) {
-  const text = String(raw || "").trim();
-  const issues = [];
-  const techCodes = [];
-  let passed = [1,1,1,1,1,1,1,1];
-  const weights = [0.15,0.15,0.15,0.15,0.10,0.10,0.10,0.10];
-
-  const inns = text.match(/\d{10}(?:\d{2})?/g) || [];
-  const badInns = inns.filter(c => !validateRuInn(c));
-  const usccs = text.match(/[0-9A-HJ-NPQRTUWXY]{18}/gi) || [];
-  const badUsccs = usccs.filter(c => !validateCnUscc(c));
-
-  const dates = text.match(/(?:\d{2}\.\d{2}\.\d{4}|\d{4}-\d{2}-\d{2})/g) || [];
-  const hasVagueTime = /(разумн\w*\s+срок|кратчайш\w*\s+срок|ближайш\w*\s+врем|мере\s+поступ|время\s+покажет)/i.test(text);
-  const hasAutoAccept = /(считаются\s+принятыми|считается\s+принятым|автоматически\s+принят|без\s+подписи\s+заказчика)/i.test(text);
-  const hasAiBoss = /(нейросет\w*\s+(?:решил|одобрил|гарантиру|перевед)|система\s+сама|алгоритм\s+решил|ии\s+решил)/i.test(text);
-  const hasPctNoBase = /\d+\s*%/.test(text) && !/(от\s+\d+|баз[аеу]|аванс|ндс|выборк)/i.test(text);
-  const hasBrandNoEquiv = /(cisco|huawei|hp|dell|lenovo|microsoft|oracle|sap)/i.test(text) && !/(или\s+эквивалент|совместим)/i.test(text);
-  const hasAdvanceNoGuar = /(аванс|предоплат)\s*\d+\s*%/i.test(text) && !/(гаранти|казначейск)/i.test(text);
-
-  const docMatch = text.match(/(?:Договор|Акт|Счёт|Счет|Контракт|УПД)\s*(?:№|No\.?|#)?\s*[\w-]+/i);
-  const amtMatch = text.match(/(\d[\d\s.,]*)\s*(?:руб|₽|RUB|CNY|USD)/i);
-  const amount = amtMatch ? Number(amtMatch[1].replace(/\s+/g, "").replace(",", ".")) : 0;
-  const orgs = text.match(/(?:ООО|АО|ПАО|ИП)\s*(?:[«"][^»"]+[»"]|[А-ЯЁа-яёA-Za-z0-9\-]+)/g) || [];
-
-  if (hasAiBoss) {
-    passed[0] = passed[2] = 0;
-    issues.push("Вместо живого ответственного сотрудника указана программа или нейросеть (у программы нет паспорта и подписи).");
-    techCodes.push("Клетка 11 (Подмена субъекта программой)");
-  }
-  if (hasAutoAccept) {
-    passed[0] = passed[2] = 0;
-    issues.push("Спрятана «автоприёмка» без подписи живого приёмщика — придётся платить, даже если товар никто не видел.");
-    techCodes.push("Клетка 14 (Пустое кресло Наблюдателя)");
-  }
-  if (hasVagueTime || dates.length === 0) {
-    passed[1] = passed[5] = 0;
-    issues.push(hasVagueTime ? "Размытый срок («в разумный срок» / «по мере поступления») — по такому пункту невозможно взыскать просрочку." : "В тексте нет конкретной календарной даты проверки или исполнения.");
-    techCodes.push("Клетка 13/15 (Незамкнутое окно времени)");
-  }
-  if (!docMatch) {
-    passed[4] = 0;
-    issues.push("Не указан документ-основание (номер договора или акта).");
-    techCodes.push("Клетка 17 (Нет документа-основания)");
-  }
-  if (badInns.length > 0) {
-    passed[4] = 0;
-    issues.push("Ошибка в контрольной цифре ИНН: " + badInns.join(", ") + " — деньги уйдут не туда.");
-    techCodes.push("ИНН не прошёл проверку ФНС");
-  }
-  if (badUsccs.length > 0) {
-    passed[4] = 0;
-    issues.push("Ошибка в контрольном символе китайского кода USCC: " + badUsccs.join(", ") + ".");
-    techCodes.push("USCC не прошёл стандарт GB 32100-2015");
-  }
-  if (hasPctNoBase) {
-    passed[4] = 0;
-    issues.push("Указаны проценты без базовой цифры, от которой они считаются.");
-    techCodes.push("Клетка 17 (Относительная мера без базы)");
-  }
-  if (hasBrandNoEquiv) {
-    passed[4] = 0;
-    issues.push("Указан конкретный бренд без оговорки «или эквивалент» (риск нарушения ст. 33 44-ФЗ).");
-    techCodes.push("44-ФЗ: бренд без эквивалента");
-  }
-  if (hasAdvanceNoGuar) {
-    issues.push("Предусмотрен аванс без банковской гарантии или казначейского сопровождения.");
-    techCodes.push("Риск авансирования без обеспечения");
-  }
-
-  const rho = Number((1 - weights.reduce((s, w, i) => s + w * passed[i], 0)).toFixed(4));
-  const ok = issues.length === 0 && rho === 0;
-  return { ok, rho, issues, techCodes, doc: docMatch ? docMatch[0] : null, amount, orgs, dates, inns };
-}
-
-function buildHumanSuggestion(raw) {
-  let fixed = String(raw || "").trim();
-  fixed = fixed.replace(/в\s+разумн\w*\s+срок\w*/gi, "в срок до 30.12.2026");
-  fixed = fixed.replace(/по\s+мере\s+поступлени\w*\s+средств/gi, "в течение 5 рабочих дней после подписания Акта");
-  fixed = fixed.replace(/(считаются|считается)\s+принятыми\s+автоматически(?:\s+без\s+подписи\s+заказчика)?/gi, "принимаются уполномоченным представителем Заказчика по подписанному Акту сдачи-приёмки");
-  fixed = fixed.replace(/(cisco|huawei|hp|dell|lenovo|microsoft|oracle|sap)(?:\s+без\s+эквивалента)?/gi, "$1 или эквивалент");
-  fixed = fixed.replace(/без\s+банковской\s+гарантии/gi, "при условии предоставления независимой банковской гарантии");
-  return fixed;
-}
-
-function renderResult(boxId, isOk, title, items, suggestionHtml, techText, reportFilename) {
-  const box = document.getElementById(boxId);
-  box.className = "result-box show " + (isOk ? "ok" : "err");
-  const listHtml = items.map(it => "<li>" + it + "</li>").join("");
-  const plainReport = [title, "", ...items.map((x, i) => (i + 1) + ". " + x.replace(/<[^>]+>/g, "")), "", "Технический протокол:", techText].join("
-");
-
-  box.innerHTML = `
-    <div class="result-header">
-      <div class="result-title">${isOk ? "✅ " + title : "⛔ " + title}</div>
-    </div>
-    <ul class="result-list">${listHtml}</ul>
-    ${suggestionHtml ? `<div class="fix-box"><strong>Как можно исправить формулировку:</strong><br>${suggestionHtml}</div>` : ""}
-    <div class="result-tools">
-      <button class="mini-btn" type="button" id="${boxId}-copy">📋 Копировать результат</button>
-      <button class="mini-btn" type="button" id="${boxId}-save">💾 Сохранить отчёт (.txt)</button>
-    </div>
-    <details class="tech-details">
-      <summary>Показать технический протокол под капотом</summary>
-      <pre>${techText}</pre>
-    </details>
-  `;
-  document.getElementById(boxId + "-copy").onclick = () => copyPlainText(plainReport);
-  document.getElementById(boxId + "-save").onclick = () => downloadFile(reportFilename, plainReport, "text/plain;charset=utf-8");
-}
-
-// КНОПКА 1: ПРОВЕРКА ЦЕПОЧКИ СДЕЛКИ
-let chainToggle = false;
-document.getElementById("btnChainSample").onclick = () => {
-  chainToggle = !chainToggle;
-  if (chainToggle) {
-    document.getElementById("c1").value = "ООО «Вектор» (ИНН 7702070139) по Договору № 15 от 01.12.2026 поставляет серверы Заказчику ПАО «Сбербанк» на сумму 950 000 руб. в срок до 2026-12-25.";
-    document.getElementById("c2").value = "Акт № 8 от 15.12.2026 по Договору № 15 подписан представителем ПАО «Сбербанк» и ООО «Вектор» на сумму 950 000 руб. в срок до 2026-12-20.";
-    document.getElementById("c3").value = "Платёжное поручение № 44 от 16.12.2026 по Договору № 15: ПАО «Сбербанк» перечисляет ООО «Вектор» 950 000 руб. в срок до 2026-12-25.";
-    showToast("Загружен пример без ошибок");
-  } else {
-    document.getElementById("c1").value = "ООО «Вектор» (ИНН 7702070139) по Договору № 15 от 01.12.2026 поставляет серверы Заказчику ПАО «Сбербанк» на сумму 950 000 руб. в срок до 2026-12-25.";
-    document.getElementById("c2").value = "Акт № 8 от 15.12.2026 по Договору № 15: услуги считаются принятыми автоматически без подписи Заказчика на сумму 950 000 руб. в разумный срок.";
-    document.getElementById("c3").value = "Счёт № 44 от 16.12.2026 по Договору № 99: плательщик ООО «Ромашка» оплачивает 1 200 000 руб. до 2026-12-30.";
-    showToast("Загружен пример с подменами");
-  }
-};
-
-document.getElementById("btnRunChain").onclick = () => {
-  const a1 = analyzeText(document.getElementById("c1").value);
-  const a2 = analyzeText(document.getElementById("c2").value);
-  const a3 = analyzeText(document.getElementById("c3").value);
-  const chainIssues = [];
-
-  a1.issues.forEach(x => chainIssues.push("<strong>Шаг 1 (Договор):</strong> " + x));
-  a2.issues.forEach(x => chainIssues.push("<strong>Шаг 2 (Акт):</strong> " + x));
-  a3.issues.forEach(x => chainIssues.push("<strong>Шаг 3 (Счёт):</strong> " + x));
-
-  const d1 = (a1.doc || "").toLowerCase().replace(/\s+/g, "");
-  const d3 = (a3.doc || "").toLowerCase().replace(/\s+/g, "");
-  if (d1 && d3 && d1 !== d3) {
-    chainIssues.push(`<strong>Подмена договора на оплате:</strong> в договоре указан «${a1.doc}», а в счёте стоит «${a3.doc}».`);
-  }
-  if (a1.amount > 0 && a3.amount > a1.amount) {
-    chainIssues.push(`<strong>Превышение суммы:</strong> по договору сумма ${a1.amount.toLocaleString("ru-RU")} руб., а в счёте просят ${a3.amount.toLocaleString("ru-RU")} руб.`);
-  }
-  if (a1.orgs.length > 0 && a3.orgs.length > 0) {
-    const o1 = a1.orgs.join(" ").toLowerCase();
-    const o3 = a3.orgs.join(" ").toLowerCase();
-    if (!a3.orgs.some(org => o1.includes(org.toLowerCase()))) {
-      chainIssues.push(`<strong>Чужая компания в счёте:</strong> в счёте появилась организация (${a3.orgs.join(", ")}), которой не было в договоре.`);
+      fallbackCopy(txt);
     }
   }
 
-  const tech = `Метрика дефекта: шаг 1 ρ₁=${a1.rho}, шаг 2 ρ₂=${a2.rho}, шаг 3 ρ₃=${a3.rho}
-Сбои: ${[...a1.techCodes, ...a2.techCodes, ...a3.techCodes].join("; ") || "нет"}
-Движок: CaseCompiler v19.3 (Метод датированной записи Ветлугиной И. В.)`;
-
-  if (chainIssues.length === 0) {
-    renderResult("res-chain", true, "Сделка чистая — можно передавать на оплату", [
-      "Все три документа (договор, акт и счёт) ссылаются на одно основание и совпадают по сумме.",
-      "Назначены живые ответственные стороны, контрольные суммы ИНН в порядке, сроки закрыты."
-    ], null, tech, "otchet_sdelka_ok.txt");
-  } else {
-    renderResult("res-chain", false, "Оплата заблокирована — найдены расхождения в сделке", chainIssues, null, tech, "otchet_sdelka_oshibki.txt");
-  }
-};
-
-// КНОПКА 2: АУДИТ ОДНОГО ПУНКТА
-let clauseIdx = 0;
-const clauseSamples = [
-  "Поставщик обязуется поставить серверы Cisco без эквивалента с авансом 50% без банковской гарантии в разумный срок. Услуги считаются принятыми автоматически.",
-  "ООО «Вектор» (ИНН 7707083894) и нейросеть-ассистент договорились, что система сама переведёт аванс 70% по мере поступления средств.",
-  "18.12.2026 ПАО «Сбербанк» (ИНН 7707083893) перечислило ООО «Вектор» (ИНН 7702070139) 950 000 руб. по Договору № 15 от 01.12.2026 на основании подписанного Акта от 15.12.2026 в срок до 25.12.2026."
-];
-document.getElementById("btnClauseSample").onclick = () => {
-  clauseIdx = (clauseIdx + 1) % clauseSamples.length;
-  document.getElementById("singleText").value = clauseSamples[clauseIdx];
-  showToast("Загружен пример #" + (clauseIdx + 1));
-};
-
-document.getElementById("btnRunClause").onclick = () => {
-  const raw = document.getElementById("singleText").value;
-  const res = analyzeText(raw);
-  const tech = `Метрика дефекта: ρ(E) = ${res.rho}
-Выявленные коды: ${res.techCodes.join("; ") || "дефектов нет"}
-Движок: CaseCompiler v19.3`;
-  if (res.ok) {
-    renderResult("res-clause", true, "Текст в порядке — скрытых ловушек не найдено", [
-      "Указаны живые стороны, документ-основание и конкретный календарный срок.",
-      "Все реквизиты и формулировки прошли проверку."
-    ], null, tech, "audit_punkta_ok.txt");
-  } else {
-    const fixed = buildHumanSuggestion(raw);
-    renderResult("res-clause", false, "Внимание: в тексте найдены скрытые риски", res.issues, fixed !== raw ? fixed : null, tech, "audit_punkta_riski.txt");
-  }
-};
-
-// КНОПКА 3: ПОИСК СКРЫТЫХ ПРАВОК
-document.getElementById("btnDiffSample").onclick = () => {
-  document.getElementById("diffOld").value = "ООО «Вектор» (ИНН 7702070139) поставляет оборудование по Договору № 5 от 01.12.2026 в срок до 2026-12-25.";
-  document.getElementById("diffNew").value = "Оборудование поставляется в разумный срок и считается принятым автоматически, если заказчик не направил отказ в течение одного часа.";
-  showToast("Пример загружен");
-};
-
-document.getElementById("btnRunDiff").onclick = () => {
-  const oldTxt = document.getElementById("diffOld").value;
-  const newTxt = document.getElementById("diffNew").value;
-  const aOld = analyzeText(oldTxt);
-  const aNew = analyzeText(newTxt);
-  const alerts = [];
-
-  if (aOld.dates.length > 0 && aNew.dates.length === 0) {
-    alerts.push(`<strong>Вырезали дату:</strong> в вашем варианте стоял срок (${aOld.dates.join(", ")}), а в новой версии конкретная дата исчезла.`);
-  }
-  if (aOld.orgs.length > 0 && aNew.orgs.length === 0) {
-    alerts.push(`<strong>Убрали название исполнителя:</strong> из текста пропала компания (${aOld.orgs.join(", ")}).`);
-  }
-  if (aOld.doc && !aNew.doc) {
-    alerts.push(`<strong>Удалили ссылку на документ:</strong> пропал «${aOld.doc}».`);
-  }
-  aNew.issues.forEach(x => alerts.push("<strong>Новая ловушка:</strong> " + x));
-
-  const tech = `Было ρ = ${aOld.rho} -> Стало ρ = ${aNew.rho}
-Новые сбои: ${aNew.techCodes.join("; ") || "нет"}`;
-  if (alerts.length === 0 && oldTxt.trim() === newTxt.trim()) {
-    renderResult("res-diff", true, "Тексты полностью совпадают — подмен нет", ["Контрагент ничего не менял в смысле пункта."], null, tech, "sravnenie_ok.txt");
-  } else if (alerts.length === 0) {
-    renderResult("res-diff", true, "Правки безопасные — ключевые опоры на месте", ["Дата, ответственные стороны и документ-основание сохранены."], null, tech, "sravnenie_ok.txt");
-  } else {
-    renderResult("res-diff", false, "Осторожно: это не «просто запятые» — найдены подмены!", alerts, oldTxt, tech, "sravnenie_podmeny.txt");
-  }
-};
-
-// КНОПКА 4: ПЛАТЁЖКА 1С И ИНН
-let badInnToggle = false;
-document.getElementById("btnXmlBadSample").onclick = () => {
-  badInnToggle = !badInnToggle;
-  document.getElementById("xmlInn").value = badInnToggle ? "7707083894" : "7707083893";
-  showToast(badInnToggle ? "Подставлен битый ИНН (ошибка в последней цифре)" : "Подставлен правильный ИНН Сбербанка");
-};
-
-document.getElementById("btnRunXml").onclick = () => {
-  const payer = document.getElementById("xmlPayer").value.trim();
-  const payee = document.getElementById("xmlPayee").value.trim();
-  const inn = document.getElementById("xmlInn").value.trim().toUpperCase();
-  const amount = Number(document.getElementById("xmlAmount").value);
-  const basis = document.getElementById("xmlBasis").value.trim();
-
-  const errs = [];
-  if (!payer || !payee) errs.push("Не заполнено поле «Кто платит» или «Кому платим».");
-  const isRu = validateRuInn(inn);
-  const isCn = validateCnUscc(inn);
-  if (!isRu && !isCn) errs.push(`Номер «${inn || "пусто"}» не прошёл проверку контрольной суммы (ошибка в цифре ИНН или китайского кода USCC).`);
-  if (!basis) errs.push("Не указано основание платежа (номер и дата договора).");
-  if (!(amount > 0)) errs.push("Сумма платежа должна быть больше нуля.");
-
-  if (errs.length > 0) {
-    renderResult("res-xml", false, "Выгрузка 1С XML заблокирована — исправьте ошибки", errs, null, `Шлюз эмиссии Emit(Γ) = 0
-Проверка ИНН/USCC: FAIL`, "blokirovka_1c.txt");
-    return;
+  function downloadFile(filename, content, mime) {
+    var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    showToast("Сохранено: " + filename);
   }
 
-  const nowIso = new Date().toISOString();
-  const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>
-<PaymentOrder Standard="1C_Enterprise_8" Engine="CaseCompiler_v19.3">
-  <CreatedUTC>${nowIso}</CreatedUTC>
-  <BasisDocument>${basis}</BasisDocument>
-  <Payer>${payer}</Payer>
-  <Payee>${payee}</Payee>
-  <TaxID Type="${isRu ? "RU_INN" : "CN_USCC"}">${inn}</TaxID>
-  <Amount Currency="RUB">${amount.toFixed(2)}</Amount>
-</PaymentOrder>`;
+  var targetFieldId = null;
+  var fileInput = document.getElementById("hiddenFileInput");
 
-  const box = document.getElementById("res-xml");
-  box.className = "result-box show ok";
-  box.innerHTML = `
-    <div class="result-header">
-      <div class="result-title">✅ Реквизиты верны — файл для 1С готов</div>
-    </div>
-    <ul class="result-list">
-      <li>Идентификатор <strong>${inn}</strong> (${isRu ? "ИНН РФ" : "код Китая USCC"}) прошёл математическую проверку.</li>
-      <li>Платёжное поручение на сумму <strong>${amount.toLocaleString("ru-RU")} руб.</strong> сформировано.</li>
-    </ul>
-    <div class="fix-box"><pre style="white-space:pre-wrap;font-family:monospace;font-size:12px;">${xmlContent.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre></div>
-    <div class="result-tools">
-      <button class="mini-btn" type="button" id="btnDownloadXml">⬇ Скачать 1c_payment.xml</button>
-      <button class="mini-btn" type="button" id="btnCopyXml">📋 Копировать XML</button>
-    </div>
-  `;
-  document.getElementById("btnDownloadXml").onclick = () => downloadFile("1c_payment.xml", xmlContent, "application/xml;charset=utf-8");
-  document.getElementById("btnCopyXml").onclick = () => copyPlainText(xmlContent);
-};
+  fileInput.addEventListener("change", function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file || !targetFieldId) return;
+    var reader = new FileReader();
+    reader.onload = function() {
+      var el = document.getElementById(targetFieldId);
+      if (el) el.value = String(reader.result || "").slice(0, 20000);
+      showToast("Загружен: " + file.name);
+    };
+    reader.readAsText(file, "UTF-8");
+    e.target.value = "";
+  });
+
+  document.querySelectorAll(".mini-btn[data-action]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var action = btn.getAttribute("data-action");
+      var targetId = btn.getAttribute("data-target");
+      var el = document.getElementById(targetId);
+      if (!el) return;
+
+      if (action === "load") {
+        targetFieldId = targetId;
+        fileInput.click();
+      } else if (action === "copy") {
+        copyPlainText(el.value);
+      } else if (action === "paste") {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(function(txt) {
+            if (txt) {
+              el.value = txt;
+              showToast("Вставлено из буфера");
+            } else {
+              el.focus();
+              showToast("Буфер пуст");
+            }
+          }).catch(function() {
+            el.focus();
+            showToast("Нажмите пальцем в поле и выберите «Вставить»");
+          });
+        } else {
+          el.focus();
+          showToast("Нажмите пальцем в поле и выберите «Вставить»");
+        }
+      }
+    });
+  });
+
+  function validateRuInn(inn) {
+    var d = String(inn || "").replace(/\D/g, "");
+    if (!d || /^0+$/.test(d)) return false;
+    var w10 = [2,4,10,3,5,9,4,6,8];
+    var w12a = [7,2,4,10,3,5,9,4,6,8];
+    var w12b = [3,7,2,4,10,3,5,9,4,6,8];
+    if (d.length === 10) {
+      var s10 = w10.reduce(function(s, k, i) { return s + Number(d[i]) * k; }, 0);
+      return (s10 % 11 % 10) === Number(d[9]);
+    }
+    if (d.length === 12) {
+      var s12a = w12a.reduce(function(s, k, i) { return s + Number(d[i]) * k; }, 0);
+      var s12b = w12b.reduce(function(s, k, i) { return s + Number(d[i]) * k; }, 0);
+      return (s12a % 11 % 10) === Number(d[10]) && (s12b % 11 % 10) === Number(d[11]);
+    }
+    return false;
+  }
+
+  function validateCnUscc(code) {
+    var alpha = "0123456789ABCDEFGHJKLMNPQRTUWXY";
+    var w = [1,3,9,27,19,26,16,17,20,29,25,13,8,24,10,30,28];
+    var s = String(code || "").trim().toUpperCase();
+    if (s.length !== 18) return false;
+    var sum = 0;
+    for (var i = 0; i < 17; i++) {
+      var idx = alpha.indexOf(s[i]);
+      if (idx === -1) return false;
+      sum += idx * w[i];
+    }
+    return alpha[(31 - (sum % 31)) % 31] === s[17];
+  }
+
+  function analyzeText(raw) {
+    var text = String(raw || "").trim();
+    var issues = [];
+    var techCodes = [];
+    var passed = [1,1,1,1,1,1,1,1];
+    var weights = [0.15,0.15,0.15,0.15,0.10,0.10,0.10,0.10];
+
+    var inns = text.match(/\b\d{10}(?:\d{2})?\b/g) || [];
+    var badInns = inns.filter(function(c) { return !validateRuInn(c); });
+    var usccs = text.match(/\b[0-9A-HJ-NPQRTUWXY]{18}\b/gi) || [];
+    var badUsccs = usccs.filter(function(c) { return !validateCnUscc(c); });
+
+    var dates = text.match(/\b(?:\d{2}\.\d{2}\.\d{4}|\d{4}-\d{2}-\d{2})\b/g) || [];
+    var hasVagueTime = /(разумн\w*\s+срок|кратчайш\w*\s+срок|ближайш\w*\s+врем|мере\s+поступ|время\s+покажет)/i.test(text);
+    var hasAutoAccept = /(считаются\s+принятыми|считается\s+принятым|автоматически\s+принят|без\s+подписи\s+заказчика)/i.test(text);
+    var hasAiBoss = /(нейросет\w*\s+(?:решил|одобрил|гарантиру|перевед)|система\s+сама|алгоритм\s+решил|ии\s+решил)/i.test(text);
+    var hasPctNoBase = /\d+\s*%/.test(text) && !/(от\s+\d+|баз[аеу]|аванс|ндс|выборк)/i.test(text);
+    var hasBrandNoEquiv = /(cisco|huawei|hp|dell|lenovo|microsoft|oracle|sap)/i.test(text) && !/(или\s+эквивалент|совместим)/i.test(text);
+    var hasAdvanceNoGuar = /(аванс|предоплат)\s*\d+\s*%/i.test(text) && !/(гаранти|казначейск)/i.test(text);
+
+    var docMatch = text.match(/(?:Договор|Акт|Счёт|Счет|Контракт|УПД)\s*(?:№|No\.?|#)?\s*[\w-]+/i);
+    var amtMatch = text.match(/(\d[\d\s.,]*)\s*(?:руб|₽|RUB|CNY|USD)/i);
+    var amount = amtMatch ? Number(amtMatch[1].replace(/\s+/g, "").replace(",", ".")) : 0;
+    var orgs = text.match(/(?:ООО|АО|ПАО|ИП)\s*(?:[«"][^»"]+[»"]|[А-ЯЁа-яёA-Za-z0-9\-]+)/g) || [];
+
+    if (hasAiBoss) {
+      passed[0] = passed[2] = 0;
+      issues.push("Вместо живого ответственного сотрудника указана программа или нейросеть (у программы нет паспорта и подписи).");
+      techCodes.push("Клетка 11 (Подмена субъекта программой)");
+    }
+    if (hasAutoAccept) {
+      passed[0] = passed[2] = 0;
+      issues.push("Спрятана «автоприёмка» без подписи живого приёмщика — придётся платить, даже если товар никто не видел.");
+      techCodes.push("Клетка 14 (Пустое кресло Наблюдателя)");
+    }
+    if (hasVagueTime || dates.length === 0) {
+      passed[1] = passed[5] = 0;
+      issues.push(hasVagueTime ? "Размытый срок («в разумный срок» / «по мере поступления») — по такому пункту невозможно взыскать просрочку." : "В тексте нет конкретной календарной даты проверки или исполнения.");
+      techCodes.push("Клетка 13/15 (Незамкнутое окно времени)");
+    }
+    if (!docMatch) {
+      passed[4] = 0;
+      issues.push("Не указан документ-основание (номер договора или акта).");
+      techCodes.push("Клетка 17 (Нет документа-основания)");
+    }
+    if (badInns.length > 0) {
+      passed[4] = 0;
+      issues.push("Ошибка в контрольной цифре ИНН: " + badInns.join(", ") + " — деньги уйдут не туда.");
+      techCodes.push("ИНН не прошёл проверку ФНС");
+    }
+    if (badUsccs.length > 0) {
+      passed[4] = 0;
+      issues.push("Ошибка в контрольном символе китайского кода USCC: " + badUsccs.join(", ") + ".");
+      techCodes.push("USCC не прошёл стандарт GB 32100-2015");
+    }
+    if (hasPctNoBase) {
+      passed[4] = 0;
+      issues.push("Указаны проценты без базовой цифры, от которой они считаются.");
+      techCodes.push("Клетка 17 (Относительная мера без базы)");
+    }
+    if (hasBrandNoEquiv) {
+      passed[4] = 0;
+      issues.push("Указан конкретный бренд без оговорки «или эквивалент» (риск нарушения ст. 33 44-ФЗ).");
+      techCodes.push("44-ФЗ: бренд без эквивалента");
+    }
+    if (hasAdvanceNoGuar) {
+      issues.push("Предусмотрен аванс без банковской гарантии или казначейского сопровождения.");
+      techCodes.push("Риск авансирования без обеспечения");
+    }
+
+    var rho = Number((1 - weights.reduce(function(s, w, i) { return s + w * passed[i]; }, 0)).toFixed(4));
+    var ok = issues.length === 0 && rho === 0;
+    return { ok: ok, rho: rho, issues: issues, techCodes: techCodes, doc: docMatch ? docMatch[0] : null, amount: amount, orgs: orgs, dates: dates };
+  }
+
+  function buildHumanSuggestion(raw) {
+    var fixed = String(raw || "").trim();
+    fixed = fixed.replace(/в\s+разумн\w*\s+срок\w*/gi, "в срок до 30.12.2026");
+    fixed = fixed.replace(/по\s+мере\s+поступлени\w*\s+средств/gi, "в течение 5 рабочих дней после подписания Акта");
+    fixed = fixed.replace(/(считаются|считается)\s+принятыми\s+автоматически(?:\s+без\s+подписи\s+заказчика)?/gi, "принимаются уполномоченным представителем Заказчика по подписанному Акту сдачи-приёмки");
+    fixed = fixed.replace(/(cisco|huawei|hp|dell|lenovo|microsoft|oracle|sap)(?:\s+без\s+эквивалента)?/gi, "$1 или эквивалент");
+    fixed = fixed.replace(/без\s+банковской\s+гарантии/gi, "при условии предоставления независимой банковской гарантии");
+    return fixed;
+  }
+
+  function renderResult(boxId, isOk, title, items, suggestionText, techText, reportFilename) {
+    var box = document.getElementById(boxId);
+    box.className = "result-box show " + (isOk ? "ok" : "err");
+    var listHtml = items.map(function(it) { return "<li>" + it + "</li>"; }).join("");
+    var plainLines = [title, ""];
+    items.forEach(function(x, i) { plainLines.push((i + 1) + ". " + x.replace(/<[^>]+>/g, "")); });
+    if (suggestionText) {
+      plainLines.push("", "Предложенная формулировка:", suggestionText);
+    }
+    plainLines.push("", "Технический протокол:", techText);
+    var plainReport = plainLines.join("\n");
+
+    var sugHtml = suggestionText ? '<div class="fix-box"><strong>Как можно исправить формулировку:</strong><br>' + suggestionText + '</div>' : '';
+
+    box.innerHTML =
+      '<div class="result-title">' + (isOk ? '✅ ' + title : '⛔ ' + title) + '</div>' +
+      '<ul class="result-list">' + listHtml + '</ul>' +
+      sugHtml +
+      '<div class="result-tools">' +
+        '<button class="mini-btn" type="button" id="' + boxId + '-copy">📋 Копировать результат</button>' +
+        '<button class="mini-btn" type="button" id="' + boxId + '-save">💾 Сохранить отчёт (.txt)</button>' +
+      '</div>' +
+      '<details class="tech-details">' +
+        '<summary>Показать технический протокол под капотом</summary>' +
+        '<pre>' + techText + '</pre>' +
+      '</details>';
+
+    document.getElementById(boxId + "-copy").addEventListener("click", function() { copyPlainText(plainReport); });
+    document.getElementById(boxId + "-save").addEventListener("click", function() { downloadFile(reportFilename, plainReport, "text/plain;charset=utf-8"); });
+  }
+
+  var chainToggle = false;
+  document.getElementById("btnChainSample").addEventListener("click", function() {
+    chainToggle = !chainToggle;
+    if (chainToggle) {
+      document.getElementById("c1").value = "ООО «Вектор» (ИНН 7702070139) по Договору № 15 от 01.12.2026 поставляет серверы Заказчику ПАО «Сбербанк» на сумму 950 000 руб. в срок до 2026-12-25.";
+      document.getElementById("c2").value = "Акт № 8 от 15.12.2026 по Договору № 15 подписан представителем ПАО «Сбербанк» и ООО «Вектор» на сумму 950 000 руб. в срок до 2026-12-20.";
+      document.getElementById("c3").value = "Платёжное поручение № 44 от 16.12.2026 по Договору № 15: ПАО «Сбербанк» перечисляет ООО «Вектор» 950 000 руб. в срок до 2026-12-25.";
+      showToast("Пример: чистая сделка");
+    } else {
+      document.getElementById("c1").value = "ООО «Вектор» (ИНН 7702070139) по Договору № 15 от 01.12.2026 поставляет серверы Заказчику ПАО «Сбербанк» на сумму 950 000 руб. в срок до 2026-12-25.";
+      document.getElementById("c2").value = "Акт № 8 от 15.12.2026 по Договору № 15: услуги считаются принятыми автоматически без подписи Заказчика на сумму 950 000 руб. в разумный срок.";
+      document.getElementById("c3").value = "Счёт № 44 от 16.12.2026 по Договору № 99: плательщик ООО «Ромашка» оплачивает 1 200 000 руб. до 2026-12-30.";
+      showToast("Пример: сделка с подменами");
+    }
+  });
+
+  document.getElementById("btnRunChain").addEventListener("click", function() {
+    var a1 = analyzeText(document.getElementById("c1").value);
+    var a2 = analyzeText(document.getElementById("c2").value);
+    var a3 = analyzeText(document.getElementById("c3").value);
+    var chainIssues = [];
+
+    a1.issues.forEach(function(x) { chainIssues.push("<strong>Шаг 1 (Договор):</strong> " + x); });
+    a2.issues.forEach(function(x) { chainIssues.push("<strong>Шаг 2 (Акт):</strong> " + x); });
+    a3.issues.forEach(function(x) { chainIssues.push("<strong>Шаг 3 (Счёт):</strong> " + x); });
+
+    var d1 = (a1.doc || "").toLowerCase().replace(/\s+/g, "");
+    var d3 = (a3.doc || "").toLowerCase().replace(/\s+/g, "");
+    if (d1 && d3 && d1 !== d3) {
+      chainIssues.push("<strong>Подмена договора на оплате:</strong> в договоре указан «" + a1.doc + "», а в счёте стоит «" + a3.doc + "».");
+    }
+    if (a1.amount > 0 && a3.amount > a1.amount) {
+      chainIssues.push("<strong>Превышение суммы:</strong> по договору сумма " + a1.amount.toLocaleString("ru-RU") + " руб., а в счёте просят " + a3.amount.toLocaleString("ru-RU") + " руб.");
+    }
+    if (a1.orgs.length > 0 && a3.orgs.length > 0) {
+      var o1 = a1.orgs.join(" ").toLowerCase();
+      if (!a3.orgs.some(function(org) { return o1.indexOf(org.toLowerCase()) !== -1; })) {
+        chainIssues.push("<strong>Чужая компания в счёте:</strong> в счёте появилась организация (" + a3.orgs.join(", ") + "), которой не было в договоре.");
+      }
+    }
+
+    var allCodes = a1.techCodes.concat(a2.techCodes, a3.techCodes);
+    var tech = "Метрика дефекта: шаг 1 ρ₁=" + a1.rho + ", шаг 2 ρ₂=" + a2.rho + ", шаг 3 ρ₃=" + a3.rho +
+               "\nСбои: " + (allCodes.join("; ") || "нет") +
+               "\nДвижок: CaseCompiler v19.3 (Метод датированной записи Ветлугиной И. В.)";
+
+    if (chainIssues.length === 0) {
+      renderResult("res-chain", true, "Сделка чистая — можно передавать на оплату", [
+        "Все три документа (договор, акт и счёт) ссылаются на одно основание и совпадают по сумме.",
+        "Назначены живые ответственные стороны, контрольные суммы ИНН в порядке, сроки закрыты."
+      ], null, tech, "otchet_sdelka_ok.txt");
+    } else {
+      renderResult("res-chain", false, "Оплата заблокирована — найдены расхождения в сделке", chainIssues, null, tech, "otchet_sdelka_oshibki.txt");
+    }
+  });
+
+  var clauseIdx = 0;
+  var clauseSamples = [
+    "Поставщик обязуется поставить серверы Cisco без эквивалента с авансом 50% без банковской гарантии в разумный срок. Услуги считаются принятыми автоматически.",
+    "ООО «Вектор» (ИНН 7707083894) и нейросеть-ассистент договорились, что система сама переведёт аванс 70% по мере поступления средств.",
+    "18.12.2026 ПАО «Сбербанк» (ИНН 7707083893) перечислило ООО «Вектор» (ИНН 7702070139) 950 000 руб. по Договору № 15 от 01.12.2026 на основании подписанного Акта от 15.12.2026 в срок до 25.12.2026."
+  ];
+  document.getElementById("btnClauseSample").addEventListener("click", function() {
+    clauseIdx = (clauseIdx + 1) % clauseSamples.length;
+    document.getElementById("singleText").value = clauseSamples[clauseIdx];
+    showToast("Загружен пример #" + (clauseIdx + 1));
+  });
+
+  document.getElementById("btnRunClause").addEventListener("click", function() {
+    var raw = document.getElementById("singleText").value;
+    var res = analyzeText(raw);
+    var tech = "Метрика дефекта: ρ(E) = " + res.rho + "\nВыявленные коды: " + (res.techCodes.join("; ") || "дефектов нет") + "\nДвижок: CaseCompiler v19.3";
+    if (res.ok) {
+      renderResult("res-clause", true, "Текст в порядке — скрытых ловушек не найдено", [
+        "Указаны живые стороны, документ-основание и конкретный календарный срок.",
+        "Все реквизиты и формулировки прошли проверку."
+      ], null, tech, "audit_punkta_ok.txt");
+    } else {
+      var fixed = buildHumanSuggestion(raw);
+      renderResult("res-clause", false, "Внимание: в тексте найдены скрытые риски", res.issues, fixed !== raw ? fixed : null, tech, "audit_punkta_riski.txt");
+    }
+  });
+
+  document.getElementById("btnDiffSample").addEventListener("click", function() {
+    document.getElementById("diffOld").value = "ООО «Вектор» (ИНН 7702070139) поставляет оборудование по Договору № 5 от 01.12.2026 в срок до 2026-12-25.";
+    document.getElementById("diffNew").value = "Оборудование поставляется в разумный срок и считается принятым автоматически, если заказчик не направил отказ в течение одного часа.";
+    showToast("Пример загружен");
+  });
+
+  document.getElementById("btnRunDiff").addEventListener("click", function() {
+    var oldTxt = document.getElementById("diffOld").value;
+    var newTxt = document.getElementById("diffNew").value;
+    var aOld = analyzeText(oldTxt);
+    var aNew = analyzeText(newTxt);
+    var alerts = [];
+
+    if (aOld.dates.length > 0 && aNew.dates.length === 0) {
+      alerts.push("<strong>Вырезали дату:</strong> в вашем варианте стоял срок (" + aOld.dates.join(", ") + "), а в новой версии конкретная дата исчезла.");
+    }
+    if (aOld.orgs.length > 0 && aNew.orgs.length === 0) {
+      alerts.push("<strong>Убрали название исполнителя:</strong> из текста пропала компания (" + aOld.orgs.join(", ") + ").");
+    }
+    if (aOld.doc && !aNew.doc) {
+      alerts.push("<strong>Удалили ссылку на документ:</strong> пропал «" + aOld.doc + "».");
+    }
+    aNew.issues.forEach(function(x) { alerts.push("<strong>Новая ловушка:</strong> " + x); });
+
+    var tech = "Было ρ = " + aOld.rho + " -> Стало ρ = " + aNew.rho + "\nНовые сбои: " + (aNew.techCodes.join("; ") || "нет");
+    if (alerts.length === 0 && oldTxt.trim() === newTxt.trim()) {
+      renderResult("res-diff", true, "Тексты полностью совпадают — подмен нет", ["Контрагент ничего не менял в смысле пункта."], null, tech, "sravnenie_ok.txt");
+    } else if (alerts.length === 0) {
+      renderResult("res-diff", true, "Правки безопасные — ключевые опоры на месте", ["Дата, ответственные стороны и документ-основание сохранены."], null, tech, "sravnenie_ok.txt");
+    } else {
+      renderResult("res-diff", false, "Осторожно: это не «просто запятые» — найдены подмены!", alerts, oldTxt, tech, "sravnenie_podmeny.txt");
+    }
+  });
+
+  var badInnToggle = false;
+  document.getElementById("btnXmlBadSample").addEventListener("click", function() {
+    badInnToggle = !badInnToggle;
+    document.getElementById("xmlInn").value = badInnToggle ? "7707083894" : "7707083893";
+    showToast(badInnToggle ? "Подставлен битый ИНН (ошибка в последней цифре)" : "Подставлен правильный ИНН Сбербанка");
+  });
+
+  document.getElementById("btnRunXml").addEventListener("click", function() {
+    var payer = document.getElementById("xmlPayer").value.trim();
+    var payee = document.getElementById("xmlPayee").value.trim();
+    var inn = document.getElementById("xmlInn").value.trim().toUpperCase();
+    var amount = Number(document.getElementById("xmlAmount").value);
+    var basis = document.getElementById("xmlBasis").value.trim();
+
+    var errs = [];
+    if (!payer || !payee) errs.push("Не заполнено поле «Кто платит» или «Кому платим».");
+    var isRu = validateRuInn(inn);
+    var isCn = validateCnUscc(inn);
+    if (!isRu && !isCn) errs.push("Номер «" + (inn || "пусто") + "» не прошёл проверку контрольной суммы (ошибка в цифре ИНН или китайского кода USCC).");
+    if (!basis) errs.push("Не указано основание платежа (номер и дата договора).");
+    if (!(amount > 0)) errs.push("Сумма платежа должна быть больше нуля.");
+
+    if (errs.length > 0) {
+      renderResult("res-xml", false, "Выгрузка 1С XML заблокирована — исправьте ошибки", errs, null, "Шлюз эмиссии Emit(Γ) = 0\nПроверка ИНН/USCC: FAIL", "blokirovka_1c.txt");
+      return;
+    }
+
+    var nowIso = new Date().toISOString();
+    var xmlLines = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<PaymentOrder Standard="1C_Enterprise_8" Engine="CaseCompiler_v19.3">',
+      '  <CreatedUTC>' + nowIso + '</CreatedUTC>',
+      '  <BasisDocument>' + basis + '</BasisDocument>',
+      '  <Payer>' + payer + '</Payer>',
+      '  <Payee>' + payee + '</Payee>',
+      '  <TaxID Type="' + (isRu ? 'RU_INN' : 'CN_USCC') + '">' + inn + '</TaxID>',
+      '  <Amount Currency="RUB">' + amount.toFixed(2) + '</Amount>',
+      '</PaymentOrder>'
+    ];
+    var xmlContent = xmlLines.join("\n");
+
+    var box = document.getElementById("res-xml");
+    box.className = "result-box show ok";
+    box.innerHTML =
+      '<div class="result-title">✅ Реквизиты верны — файл для 1С готов</div>' +
+      '<ul class="result-list">' +
+        '<li>Идентификатор <strong>' + inn + '</strong> (' + (isRu ? 'ИНН РФ' : 'код Китая USCC') + ') прошёл математическую проверку.</li>' +
+        '<li>Платёжное поручение на сумму <strong>' + amount.toLocaleString("ru-RU") + ' руб.</strong> сформировано.</li>' +
+      '</ul>' +
+      '<div class="fix-box"><pre style="white-space:pre-wrap;font-family:monospace;font-size:12px;">' + xmlContent.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</pre></div>' +
+      '<div class="result-tools">' +
+        '<button class="mini-btn" type="button" id="btnDownloadXml">⬇ Скачать 1c_payment.xml</button>' +
+        '<button class="mini-btn" type="button" id="btnCopyXml">📋 Копировать XML</button>' +
+      '</div>';
+
+    document.getElementById("btnDownloadXml").addEventListener("click", function() {
+      downloadFile("1c_payment.xml", xmlContent, "application/xml;charset=utf-8");
+    });
+    document.getElementById("btnCopyXml").addEventListener("click", function() {
+      copyPlainText(xmlContent);
+    });
+  });
+});
 </script>
 </body>
 </html>
